@@ -188,6 +188,8 @@ code {
 
 .hero-bio p {
   margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .hero-bio p:last-child {
