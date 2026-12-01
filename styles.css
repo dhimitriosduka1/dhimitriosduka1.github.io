@@ -726,7 +726,6 @@ code {
 /* ── Footer ───────────────────────────────────── */
 
 .site-footer {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -736,7 +735,6 @@ code {
   border-top: 1px solid var(--border);
   font-size: 0.84rem;
   color: var(--text-light);
-  outline: none;
 }
 
 .site-footer a {
@@ -745,27 +743,6 @@ code {
 
 .last-updated time {
   white-space: nowrap;
-}
-
-/* Easter egg: only shows up while hovering (or tapping) the footer. It sits in
-   the footer's bottom padding so it takes no space while invisible. */
-.site-footer .visitor-counter {
-  position: absolute;
-  right: 0;
-  bottom: 12px;
-  margin: 0;
-  text-align: right;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.site-footer:hover .visitor-counter,
-.site-footer:focus-within .visitor-counter {
-  opacity: 1;
-}
-
-.counter-digits {
-  font-variant-numeric: tabular-nums;
 }
 
 /* ── Responsive ───────────────────────────────── */
@@ -878,12 +855,6 @@ code {
 
   .site-footer {
     flex-direction: column;
-    padding-bottom: 60px;
-  }
-
-  .site-footer .visitor-counter {
-    left: 0;
-    text-align: left;
   }
 }
 

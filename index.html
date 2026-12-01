@@ -608,14 +608,10 @@
     </section>
 
     <!-- ── Footer ────────────────────────────── -->
-    <footer class="site-footer" tabindex="-1">
+    <footer class="site-footer">
       <span>© 2026 Dhimitrios Duka<span class="last-updated" hidden> · Last updated <time></time></span></span>
       <span>Design inspired by <a href="https://jonbarron.info/" target="_blank">Jon Barron</a> and
         <a href="https://wimmerth.github.io/" target="_blank">Thomas Wimmer</a>.</span>
-      <p class="visitor-counter" hidden>
-        By the way, according to <a href="https://abacus.jasoncameron.dev/" target="_blank">web counter</a>
-        you are visitor number <span class="counter-digits" data-field="visits"></span> since 10/27/26.
-      </p>
     </footer>
 
   </div>
@@ -767,21 +763,6 @@
       time.dateTime = modified.toISOString().slice(0, 10);
       time.textContent = modified.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       lastUpdated.hidden = false;
-    }
-
-    const visitorCounter = document.querySelector('.visitor-counter');
-    if (visitorCounter) {
-      // Local previews bump a separate key so they don't inflate the real count.
-      const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-      const counterKey = isLocal ? 'visits-local' : 'visits';
-      fetch(`https://abacus.jasoncameron.dev/hit/dhimitriosduka1.github.io/${counterKey}`)
-        .then((res) => res.json())
-        .then((data) => {
-          if (typeof data.value !== 'number') return;
-          visitorCounter.querySelector('[data-field="visits"]').textContent = data.value.toLocaleString();
-          visitorCounter.hidden = false;
-        })
-        .catch(() => {});
     }
   </script>
 </body>
