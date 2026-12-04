@@ -780,7 +780,7 @@ code {
     width: 100%;
   }
 
-  /* Scales with the screen so the subtitle stays on one line. */
+  /* Scales with the screen; on narrow screens it breaks after the comma. */
   .hero-subtitle {
     font-size: clamp(10.5px, calc(3.9vw - 2px), 1.02rem);
   }
@@ -806,7 +806,7 @@ code {
   }
 
   .affiliations-strip {
-    gap: clamp(6px, 2vw, 14px);
+    gap: clamp(4px, 1.5vw, 14px);
     padding: 16px 0 18px;
   }
 
@@ -816,11 +816,11 @@ code {
 
   .affiliation-logo-link img,
   .affiliation-logo-link.logo-wide img {
-    height: min(6vw, 32px);
+    height: min(4.6vw, 32px);
   }
 
   .affiliation-logo-link.logo-crest img {
-    height: min(7.8vw, 42px);
+    height: min(6vw, 42px);
   }
 
   .news-item,
