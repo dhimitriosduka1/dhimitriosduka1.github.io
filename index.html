@@ -44,6 +44,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -52,6 +62,7 @@
   <!-- ── Section outline (desktop only) ──────── -->
   <div class="side-outline">
     <nav class="outline-nav" aria-label="Page sections">
+      <span class="outline-indicator" aria-hidden="true"></span>
       <a class="outline-link active" href="#about">About</a>
       <a class="outline-link" href="#news">News</a>
       <a class="outline-link" href="#publications">Publications</a>
@@ -62,6 +73,13 @@
     </nav>
   </div>
 
+  <!-- ── Lamp pull-cord theme toggle ─────────── -->
+  <button type="button" class="lamp-cord" data-toggle-theme aria-label="Turn lights off (dark mode)" aria-pressed="false">
+    <span class="lamp-cord-line" aria-hidden="true"></span>
+    <span class="lamp-cord-bead" aria-hidden="true"></span>
+    <span class="lamp-cord-tip" aria-hidden="true">Lights off</span>
+  </button>
+
   <div class="container">
 
     <!-- ── Hero ──────────────────────────────── -->
@@ -69,6 +87,17 @@
       <div class="hero-main">
         <div class="hero-content">
           <h1 class="hero-name">Dhimitrios Duka</h1>
+          <div class="hero-pronounce">
+            <span class="pronounce-wrap">
+              <button type="button" class="pronounce-ipa-btn" id="pronounce-btn" aria-expanded="false"
+                aria-controls="pronounce-tip" aria-label="Pronunciation guide: thee-MEE-tree-os DOO-kah">
+                /ðiˈmitɾios ˈduka/
+              </button>
+              <span class="pronounce-tip" id="pronounce-tip" role="tooltip" hidden>
+                thee-<strong>MEE</strong>-tree-os <strong>DOO</strong>-kah
+              </span>
+            </span>
+          </div>
           <p class="hero-subtitle">PhD Student at the Tübingen&nbsp;AI&nbsp;Center, University&nbsp;of&nbsp;Tübingen.</p>
           <div class="hero-bio">
             <p>
@@ -103,7 +132,7 @@
       </div>
 
       <nav class="hero-links" aria-label="Profiles">
-        <a class="hero-link" href="mailto:dhimitrios.duka1@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+        <a class="hero-link" href="mailto:dhimitrios.duka1@gmail.com" data-copy-email="dhimitrios.duka1@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
         <span class="hero-link-sep">|</span>
         <a class="hero-link" href="data/dhimitrios_duka_cv.pdf" target="_blank"><i class="fa-regular fa-file-lines"></i> CV</a>
         <span class="hero-link-sep">|</span>
@@ -226,10 +255,17 @@
       <ul class="pub-list" id="pub-list">
         <li class="pub-item">
           <div class="pub-thumb">
-            <a href="https://arxiv.org/abs/2612.37224" target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/publications/vfedbench/main.png"
+              data-lightbox-title="vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models"
+              data-lightbox-caption="Federated, auditable image-to-video evaluation pipeline."
+              data-lightbox-href="https://arxiv.org/abs/2612.37224"
+              data-lightbox-label="Open arXiv"
+              aria-label="Enlarge vFedBench overview figure">
               <img src="images/publications/vfedbench/main_small.webp" alt="vFedBench overview figure" width="1400"
                 height="1180" loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line"><span class="pub-venue">arXiv Preprint 2026</span></div>
@@ -238,14 +274,24 @@
                 vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models
               </a>
             </h3>
-            <div class="pub-authors">
-              Shashank Agnihotri, João Alves Ribeiro, Christian Nielsen-Garcia, Ada Görgün, Tong Liu, Mahmoud
-              Al-Zaitoun, Jiahao Wang, Zaiqian Chen, Ruchika Gupta, Gerard de Melo, Marco Cipriano, Jonas Fischer,
-              Umut Kaan Kavaklı, Luchao Qi, Amr Ramadan Aly, Matthaeus Wolff, Mohammadreza Salehi, Kai Wittenmayer,
-              Gengyuan Zhang, Mohamed Ashfaq Anwerdeen,
-              <span class="self-author">Dhimitrios Duka</span>,
-              Yimu Wang, Yilun Liu, Emad Bahrami, Rita Torres Sousa, Andreea Iana, Lorena Stracke, Steffen Jung, Zerui
-              Cheng, Janis Keuper, Micah Goldblum, Margret Keuper, Ruben Wolff
+            <div class="pub-authors" id="vfedbench-authors">
+              <span class="authors-compact">
+                Shashank Agnihotri, João Alves Ribeiro, …, <span class="self-author">Dhimitrios Duka</span>, …, Margret
+                Keuper, Ruben Wolff
+                <button type="button" class="author-toggle-btn" data-toggle-authors="vfedbench-authors"
+                  aria-expanded="false">+ 28 authors</button>
+              </span>
+              <span class="authors-full" hidden>
+                Shashank Agnihotri, João Alves Ribeiro, Christian Nielsen-Garcia, Ada Görgün, Tong Liu, Mahmoud
+                Al-Zaitoun, Jiahao Wang, Zaiqian Chen, Ruchika Gupta, Gerard de Melo, Marco Cipriano, Jonas Fischer,
+                Umut Kaan Kavaklı, Luchao Qi, Amr Ramadan Aly, Matthaeus Wolff, Mohammadreza Salehi, Kai Wittenmayer,
+                Gengyuan Zhang, Mohamed Ashfaq Anwerdeen,
+                <span class="self-author">Dhimitrios Duka</span>,
+                Yimu Wang, Yilun Liu, Emad Bahrami, Rita Torres Sousa, Andreea Iana, Lorena Stracke, Steffen Jung, Zerui
+                Cheng, Janis Keuper, Micah Goldblum, Margret Keuper, Ruben Wolff
+                <button type="button" class="author-toggle-btn" data-toggle-authors="vfedbench-authors"
+                  aria-expanded="true">Show fewer</button>
+              </span>
             </div>
             <div class="pub-actions">
               <a class="pub-chip" href="https://arxiv.org/abs/2612.37224" target="_blank"><i class="fa-solid fa-book-open"></i> arXiv</a>
@@ -295,10 +341,17 @@
 
         <li class="pub-item" data-first-author>
           <div class="pub-thumb">
-            <a href="https://arxiv.org/abs/2609.07540" target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/publications/temo/main.png"
+              data-lightbox-title="TeMo: Temperature Modulation for Multimodal Contrastive Learning"
+              data-lightbox-caption="Similarity-based pair-wise temperature modulation for multimodal and unimodal contrastive losses."
+              data-lightbox-href="https://arxiv.org/abs/2609.07540"
+              data-lightbox-label="Open arXiv"
+              aria-label="Enlarge TeMo overview figure">
               <img src="images/publications/temo/main_small.webp" alt="TeMo overview figure" width="1400" height="854"
                 loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line"><span class="pub-venue">arXiv Preprint 2026</span></div>
@@ -358,11 +411,17 @@
 
         <li class="pub-item">
           <div class="pub-thumb">
-            <a href="https://openaccess.thecvf.com/content/WACV2026/html/Sheludzko_MM-TS_Multi-Modal_Temperature_and_Margin_Schedules_for_Contrastive_Learning_with_WACV_2026_paper.html"
-              target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/publications/mmts/main.png"
+              data-lightbox-title="MM-TS: Multi-Modal Temperature and Margin Schedules for Contrastive Learning with Long-Tail Data"
+              data-lightbox-caption="Multi-modal temperature and margin schedules for long-tail contrastive learning (WACV 2026 Oral)."
+              data-lightbox-href="https://openaccess.thecvf.com/content/WACV2026/html/Sheludzko_MM-TS_Multi-Modal_Temperature_and_Margin_Schedules_for_Contrastive_Learning_with_WACV_2026_paper.html"
+              data-lightbox-label="Open Paper"
+              aria-label="Enlarge MM-TS pipeline figure">
               <img src="images/publications/mmts/main_small.webp" alt="MM-TS pipeline figure" width="1400" height="490"
                 loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line">
@@ -536,9 +595,17 @@
       <ul class="pub-list">
         <li class="pub-item">
           <div class="pub-thumb pub-thumb-icon">
-            <a href="https://github.com/dhimitriosduka1/sCode" target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/scode/main.png"
+              data-lightbox-title="sCode — SLURM Cluster Manager"
+              data-lightbox-caption="VS Code extension bringing SLURM job monitoring, GPU stats, and partition views into the editor."
+              data-lightbox-href="https://github.com/dhimitriosduka1/sCode"
+              data-lightbox-label="Open GitHub"
+              data-lightbox-photo="true"
+              aria-label="Enlarge sCode logo">
               <img src="images/scode/main_small.webp" alt="sCode logo" width="768" height="768" loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line"><span class="pub-venue">VS Code Extension</span></div>
@@ -552,12 +619,12 @@
                 target="_blank"><i class="fa-solid fa-store"></i> VS Marketplace</a>
               <a class="pub-chip" href="https://open-vsx.org/extension/DhimitriosDuka/slurm-cluster-manager"
                 target="_blank"><i class="fa-solid fa-puzzle-piece"></i> Open VSX</a>
-              <span class="paper-metric"><i class="fa-regular fa-star"></i> Stars
-                <span class="paper-metric-value" data-field="stars">···</span></span>
-              <span class="paper-metric"><i class="fa-solid fa-code-fork"></i> Forks
-                <span class="paper-metric-value" data-field="forks">···</span></span>
-              <span class="paper-metric"><i class="fa-solid fa-download"></i> Installs
-                <span class="paper-metric-value" data-field="downloads">···</span></span>
+              <span class="paper-metric" data-metric="stars" hidden><i class="fa-regular fa-star"></i> Stars
+                <span class="paper-metric-value" data-field="stars"></span></span>
+              <span class="paper-metric" data-metric="forks" hidden><i class="fa-solid fa-code-fork"></i> Forks
+                <span class="paper-metric-value" data-field="forks"></span></span>
+              <span class="paper-metric" data-metric="downloads" hidden><i class="fa-solid fa-download"></i> Installs
+                <span class="paper-metric-value" data-field="downloads"></span></span>
             </div>
             <p class="pub-description">
               A VS Code extension that brings SLURM cluster workflows into the editor: live job monitoring with
@@ -570,11 +637,18 @@
 
         <li class="pub-item">
           <div class="pub-thumb">
-            <a href="https://github.com/dhimitriosduka1/nnti" target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/mlmft/tsne_24.png"
+              data-lightbox-title="Multilingual Language Model Fine-Tuning"
+              data-lightbox-caption="t-SNE of layer-24 token representations showing Quechua tokens among other languages."
+              data-lightbox-href="https://github.com/dhimitriosduka1/nnti"
+              data-lightbox-label="Open GitHub"
+              aria-label="Enlarge t-SNE representation figure">
               <img src="images/mlmft/tsne_24_small.webp"
                 alt="t-SNE of layer-24 token representations: Quechua tokens sit among the other languages" width="704"
                 height="464" loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <h3 class="pub-title">
@@ -603,8 +677,16 @@
 
         <li class="pub-item">
           <div class="pub-thumb pub-thumb-cover">
-            <img src="images/bap/setup_small.webp" alt="A user wearing an EEG headset plays 2048 through flickering on-screen stimuli"
-              width="600" height="396" loading="lazy" />
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/bap/setup_small.webp"
+              data-lightbox-title="Brains at Play: EEG-Based Application Control"
+              data-lightbox-caption="A user wearing an EEG headset plays 2048 through flickering SSVEP on-screen stimuli."
+              data-lightbox-photo="true"
+              aria-label="Enlarge Brains at Play setup photo">
+              <img src="images/bap/setup_small.webp" alt="A user wearing an EEG headset plays 2048 through flickering on-screen stimuli"
+                width="600" height="396" loading="lazy" />
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line"><span class="pub-venue">Team Project</span></div>
@@ -624,10 +706,18 @@
 
         <li class="pub-item">
           <div class="pub-thumb pub-thumb-cover">
-            <a href="https://github.com/dhimitriosduka1/zeus" target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/zeus/final.jpeg"
+              data-lightbox-title="Zeus: A Ray Tracer — A Voyager Between Worlds"
+              data-lightbox-caption="1st Place entry in the CG Rendering Competition 2023/24 at Saarland University (full-resolution render)."
+              data-lightbox-href="https://graphics.cg.uni-saarland.de/competition/cg1-2023/beautifly/"
+              data-lightbox-label="Competition Entry"
+              data-lightbox-photo="true"
+              aria-label="Enlarge A Voyager Between Worlds render">
               <img src="images/zeus/final_small.webp" alt="A Voyager Between Worlds, rendered with Zeus" width="1000"
                 height="1000" loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line">
@@ -656,11 +746,18 @@
 
         <li class="pub-item">
           <div class="pub-thumb">
-            <a href="https://github.com/dhimitriosduka1/icg-api" target="_blank">
+            <button type="button" class="pub-thumb-btn"
+              data-lightbox-src="images/icg/pipeline.svg"
+              data-lightbox-title="A Neural Image Caption Generator for the Albanian Language"
+              data-lightbox-caption="Encoder-decoder pipeline translating image features into Albanian captions word by word."
+              data-lightbox-href="https://github.com/dhimitriosduka1/icg-api"
+              data-lightbox-label="Open GitHub"
+              aria-label="Enlarge Albanian image captioning pipeline diagram">
               <img src="images/icg/pipeline.svg"
                 alt="Captioning pipeline: a photo passes through a vision encoder into a text decoder that writes the Albanian caption word by word"
                 width="352" height="232" loading="lazy" />
-            </a>
+              <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            </button>
           </div>
           <div class="pub-body">
             <div class="pub-venue-line"><span class="pub-venue">Bachelor's Thesis</span></div>
@@ -691,6 +788,30 @@
 
   </div>
 
+  <!-- ── Lightbox ───────────────────────────── -->
+  <dialog class="lightbox" id="lightbox" aria-label="Figure preview">
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar">
+      <div class="lightbox-meta">
+        <div class="lightbox-title" id="lightbox-title"></div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+      </div>
+      <div class="lightbox-actions">
+        <a class="util-btn" id="lightbox-link" href="#" target="_blank" hidden>
+          <span id="lightbox-link-label">Open</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <button type="button" class="util-btn" id="lightbox-close" aria-label="Close preview">
+          <i class="fa-solid fa-xmark"></i> Close
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ── Toast ──────────────────────────────── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     function formatCount(n) {
       if (n >= 1e6) return (Math.floor(n / 1e4) / 100) + 'M';
@@ -698,9 +819,119 @@
       return String(n);
     }
 
-    // Highlight the outline entry of the section currently being read.
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(message, action) {
+      toastEl.innerHTML = '';
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid fa-check';
+      const text = document.createElement('span');
+      text.textContent = message;
+      toastEl.append(icon, text);
+      if (action) {
+        const link = document.createElement('a');
+        link.href = action.href;
+        link.textContent = action.label;
+        toastEl.append(link);
+      }
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), action ? 3600 : 2200);
+    }
+
+    // Lamp pull-cord theme toggle with circular View-Transition ripple
+    const themeBtns = [...document.querySelectorAll('[data-toggle-theme]')];
+    function syncThemeButtons() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('aria-label', isDark ? 'Turn lights on (light mode)' : 'Turn lights off (dark mode)');
+        const tip = btn.querySelector('.lamp-cord-tip');
+        if (tip) tip.textContent = isDark ? 'Lights on' : 'Lights off';
+      });
+    }
+    function applyTheme(next) {
+      if (next === 'dark') document.documentElement.dataset.theme = 'dark';
+      else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('theme', next); } catch {}
+      syncThemeButtons();
+    }
+    function toggleTheme(e) {
+      const btn = e && e.currentTarget;
+      if (btn && btn.classList.contains('lamp-cord')) {
+        btn.classList.remove('pulling');
+        void btn.offsetWidth;
+        btn.classList.add('pulling');
+        setTimeout(() => btn.classList.remove('pulling'), 460);
+      }
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reduceMotion) {
+        applyTheme(next);
+        return;
+      }
+      const bead = btn && btn.querySelector('.lamp-cord-bead');
+      const rect = bead ? bead.getBoundingClientRect() : { left: window.innerWidth - 28, top: 36, width: 0, height: 0 };
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+    }
+    themeBtns.forEach((btn) => btn.addEventListener('click', toggleTheme));
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      try { if (localStorage.getItem('theme')) return; } catch {}
+      if (e.matches) document.documentElement.dataset.theme = 'dark';
+      else delete document.documentElement.dataset.theme;
+      syncThemeButtons();
+    });
+    syncThemeButtons();
+
+    // Pronunciation tooltip
+    const pronounceBtn = document.getElementById('pronounce-btn');
+    const pronounceTip = document.getElementById('pronounce-tip');
+    if (pronounceBtn && pronounceTip) {
+      const setPronounce = (open) => {
+        pronounceBtn.setAttribute('aria-expanded', String(open));
+        pronounceTip.hidden = !open;
+      };
+      pronounceBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPronounce(pronounceTip.hidden);
+      });
+      document.addEventListener('click', (e) => {
+        if (!pronounceTip.hidden && !e.target.closest('.pronounce-wrap')) setPronounce(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !pronounceTip.hidden) setPronounce(false);
+      });
+    }
+
+    // Smart Email copy (preserves Cmd/Ctrl/Shift/middle-click for mailto)
+    document.querySelectorAll('[data-copy-email]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const email = link.dataset.copyEmail;
+        if (!navigator.clipboard) return;
+        e.preventDefault();
+        navigator.clipboard.writeText(email).then(() => {
+          showToast(`Copied ${email}`, { href: `mailto:${email}`, label: 'Open Mail ↗' });
+        }).catch(() => {
+          window.location.href = `mailto:${email}`;
+        });
+      });
+    });
+
+    // Highlight the outline entry of the section currently being read + gliding indicator.
     const outlineLinks = [...document.querySelectorAll('.outline-link')];
     const outlineSections = outlineLinks.map((link) => document.querySelector(link.getAttribute('href')));
+    const outlineIndicator = document.querySelector('.outline-indicator');
     function updateOutline() {
       let current = 0;
       outlineSections.forEach((section, i) => {
@@ -711,9 +942,32 @@
         current = outlineSections.length - 1;
       }
       outlineLinks.forEach((link, i) => link.classList.toggle('active', i === current));
+      const activeLink = outlineLinks[current];
+      if (outlineIndicator && activeLink) {
+        outlineIndicator.style.transform = `translateY(${activeLink.offsetTop}px)`;
+        outlineIndicator.style.height = `${activeLink.offsetHeight}px`;
+      }
     }
     window.addEventListener('scroll', updateOutline, { passive: true });
+    window.addEventListener('resize', updateOutline, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateOutline);
+    }
     updateOutline();
+
+    // Collapsible long author lists
+    function setAuthorsExpanded(containerId, expanded) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.querySelector('.authors-compact').hidden = expanded;
+      container.querySelector('.authors-full').hidden = !expanded;
+    }
+    document.querySelectorAll('[data-toggle-authors]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') !== 'true';
+        setAuthorsExpanded(btn.dataset.toggleAuthors, expanded);
+      });
+    });
 
     // Section filters: a button with data-filter="x" shows only the list items marked data-x.
     function applyFilter(group, btn) {
@@ -778,10 +1032,42 @@
       });
     });
 
+    // Full-resolution figure lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxStage = document.getElementById('lightbox-stage');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxLink = document.getElementById('lightbox-link');
+    const lightboxLinkLabel = document.getElementById('lightbox-link-label');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.pub-thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lightboxImg.src = btn.dataset.lightboxSrc;
+        lightboxImg.alt = btn.querySelector('img')?.alt || '';
+        lightboxTitle.textContent = btn.dataset.lightboxTitle || '';
+        lightboxCaption.textContent = btn.dataset.lightboxCaption || '';
+        lightboxStage.classList.toggle('is-photo', btn.dataset.lightboxPhoto === 'true');
+        if (btn.dataset.lightboxHref) {
+          lightboxLink.href = btn.dataset.lightboxHref;
+          lightboxLinkLabel.textContent = btn.dataset.lightboxLabel || 'Open';
+          lightboxLink.hidden = false;
+        } else {
+          lightboxLink.hidden = true;
+        }
+        lightbox.showModal();
+      });
+    });
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
     const citationMetrics = document.querySelectorAll('.paper-metric[data-citations]');
     if (citationMetrics.length > 0) {
       fetch('data/citations.json')
-        .then((res) => res.json())
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
         .then((data) => {
           citationMetrics.forEach((el) => {
             const entry = data[el.dataset.citations];
@@ -796,10 +1082,16 @@
 
     document.querySelectorAll('[data-repo]').forEach((el) => {
       fetch(`https://api.github.com/repos/${el.dataset.repo}`)
-        .then((res) => res.json())
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
         .then((data) => {
-          el.querySelector('[data-field="stars"]').textContent = data.stargazers_count.toLocaleString();
-          el.querySelector('[data-field="forks"]').textContent = data.forks_count.toLocaleString();
+          if (typeof data.stargazers_count === 'number') {
+            el.querySelector('[data-field="stars"]').textContent = data.stargazers_count.toLocaleString();
+            el.querySelector('[data-metric="stars"]').hidden = false;
+          }
+          if (typeof data.forks_count === 'number') {
+            el.querySelector('[data-field="forks"]').textContent = data.forks_count.toLocaleString();
+            el.querySelector('[data-metric="forks"]').hidden = false;
+          }
         })
         .catch(() => {});
     });
@@ -809,22 +1101,25 @@
       const vsMarketplaceId = el.dataset.vsmarketplace;
 
       const openVsxDownloads = fetch(`https://open-vsx.org/api/${openVsxId}`)
-        .then((res) => res.json())
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
         .then((data) => Number(data.downloadCount) || 0)
         .catch(() => 0);
 
       const vsMarketplaceDownloads = vsMarketplaceId
         ? fetch('data/vsmarketplace-stats.json')
-            .then((res) => res.json())
+            .then((res) => (res.ok ? res.json() : Promise.reject()))
             .then((data) => Number(data[vsMarketplaceId] && data[vsMarketplaceId].downloadCount) || 0)
             .catch(() => 0)
         : Promise.resolve(0);
 
       Promise.all([openVsxDownloads, vsMarketplaceDownloads])
         .then(([openVsx, vsMarketplace]) => {
+          const total = openVsx + vsMarketplace;
+          if (total <= 0) return;
           const downloadsEl = el.querySelector('[data-field="downloads"]');
           if (downloadsEl) {
-            downloadsEl.textContent = formatCount(openVsx + vsMarketplace);
+            downloadsEl.textContent = formatCount(total);
+            el.querySelector('[data-metric="downloads"]').hidden = false;
           }
         })
         .catch(() => {});
