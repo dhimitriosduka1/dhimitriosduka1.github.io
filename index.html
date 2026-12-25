@@ -219,11 +219,80 @@
         <div class="toggle-group" data-list="pub-list">
           <button type="button" class="toggle-btn" data-filter="first-author">First Author (1)</button>
           <span class="toggle-sep">|</span>
-          <button type="button" class="toggle-btn active" data-filter="all">All (2)</button>
+          <button type="button" class="toggle-btn active" data-filter="all">All (3)</button>
         </div>
       </div>
 
       <ul class="pub-list" id="pub-list">
+        <li class="pub-item">
+          <div class="pub-thumb">
+            <a href="https://arxiv.org/abs/2612.37224" target="_blank">
+              <img src="images/publications/vfedbench/main_small.webp" alt="vFedBench overview figure" width="1400"
+                height="1180" loading="lazy" />
+            </a>
+          </div>
+          <div class="pub-body">
+            <div class="pub-venue-line"><span class="pub-venue">arXiv Preprint 2026</span></div>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2612.37224" target="_blank">
+                vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models
+              </a>
+            </h3>
+            <div class="pub-authors">
+              Shashank Agnihotri, João Alves Ribeiro, Christian Nielsen-Garcia, Ada Görgün, Tong Liu, Mahmoud
+              Al-Zaitoun, Jiahao Wang, Zaiqian Chen, Ruchika Gupta, Gerard de Melo, Marco Cipriano, Jonas Fischer,
+              Umut Kaan Kavaklı, Luchao Qi, Amr Ramadan Aly, Matthaeus Wolff, Mohammadreza Salehi, Kai Wittenmayer,
+              Gengyuan Zhang, Mohamed Ashfaq Anwerdeen,
+              <span class="self-author">Dhimitrios Duka</span>,
+              Yimu Wang, Yilun Liu, Emad Bahrami, Rita Torres Sousa, Andreea Iana, Lorena Stracke, Steffen Jung, Zerui
+              Cheng, Janis Keuper, Micah Goldblum, Margret Keuper, Ruben Wolff
+            </div>
+            <div class="pub-actions">
+              <a class="pub-chip" href="https://arxiv.org/abs/2612.37224" target="_blank"><i class="fa-solid fa-book-open"></i> arXiv</a>
+              <a class="pub-chip" href="https://arxiv.org/pdf/2612.37224" target="_blank"><i class="fa-regular fa-file-pdf"></i> PDF</a>
+              <button type="button" class="pub-chip" aria-expanded="false" aria-controls="vfedbench-abstract"><i class="fa-solid fa-align-left"></i> Abstract</button>
+              <button type="button" class="pub-chip" aria-expanded="false" aria-controls="vfedbench-bibtex"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
+              <span class="paper-metric" data-citations="vfedbench" hidden><i class="fa-solid fa-graduation-cap"></i> Citations
+                <span class="paper-metric-value" data-field="citations"></span></span>
+            </div>
+            <div class="pub-drawer" id="vfedbench-abstract" inert>
+              <div class="pub-drawer-inner">
+                <p>
+                  Image-to-video generation is now a commercial product category, yet the leaderboards that rank these
+                  models remain easy to game and hard to interpret: public prompt suites leak into training data, and
+                  centralized human arenas can be cherry-picked or quietly steered. We introduce vFedBench, a
+                  federated, auditable image-to-video benchmark, in which independent institutions generate private
+                  test items from a shared seeded prompt template, collect blind pairwise votes alongside an
+                  eight-item failure checklist covering prompt following, consistency, stability, and physical
+                  plausibility, and commit to every scored item before public randomness selects a subset for audit.
+                  From 4,457 pairwise votes and 9,010 checklist ratings, we find that a single preference ranking
+                  hides what matters when choosing a model. The ranking tracks the average failure rate, but not
+                  general failures: all models fail a majority of rigid-body collisions (57%–94%), and collisions,
+                  clipping, and impossible body motion do not correlate with rank. The leader, minimax h3-max, fails
+                  to preserve the subject's appearance in 28% of clips, more than five times as often as gemini omni
+                  flash (5%), so a user in need of stable identities ought to choose a different model. Raters often
+                  disagree on individual checks, yet the ranking remains stable across random rater splits and across
+                  institutions. vFedBench thus turns a leaderboard into one that can be audited and that shows where
+                  human observers believe each model failed.
+                </p>
+              </div>
+            </div>
+            <div class="pub-drawer" id="vfedbench-bibtex" inert>
+              <div class="pub-drawer-inner">
+                <div class="bib-header"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+                <div class="bibtex">
+                  <div>@article{agnihotri2026vfedbench,</div>
+                  <div>    author  = {Agnihotri, Shashank and Ribeiro, Jo{\~a}o Alves and Nielsen-Garcia, Christian and G{\"o}rg{\"u}n, Ada and Liu, Tong and Al-Zaitoun, Mahmoud and Wang, Jiahao and Chen, Zaiqian and Gupta, Ruchika and de Melo, Gerard and Cipriano, Marco and Fischer, Jonas and Kavakl{\i}, Umut Kaan and Qi, Luchao and Aly, Amr Ramadan and Wolff, Matthaeus and Salehi, Mohammadreza and Wittenmayer, Kai and Zhang, Gengyuan and Anwerdeen, Mohamed Ashfaq and Duka, Dhimitrios and Wang, Yimu and Liu, Yilun and Bahrami, Emad and Sousa, Rita Torres and Iana, Andreea and Stracke, Lorena and Jung, Steffen and Cheng, Zerui and Keuper, Janis and Goldblum, Micah and Keuper, Margret and Wolff, Ruben},</div>
+                  <div>    title   = {vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models},</div>
+                  <div>    journal = {arXiv preprint arXiv:2612.37224},</div>
+                  <div>    year    = {2026}</div>
+                  <div>}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li class="pub-item" data-first-author>
           <div class="pub-thumb">
             <a href="https://arxiv.org/abs/2609.07540" target="_blank">

@@ -26,6 +26,11 @@ const SCHOLAR_USER = 'liM0_m8AAAAJ';
 // merges duplicate entries).
 const PAPERS = [
   {
+    key: 'vfedbench',
+    scholarId: 'UeHWp8X0CEIC',
+    title: 'vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models',
+  },
+  {
     key: 'temo',
     scholarId: 'qjMakFHDy7sC',
     title: 'TeMo: Temperature Modulation for Multimodal Contrastive Learning',
