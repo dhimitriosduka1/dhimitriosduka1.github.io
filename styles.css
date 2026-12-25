@@ -26,7 +26,7 @@
   --bg: #161616;
   --bg-surface: #1c1c1c;
   --bg-subtle: #222222;
-  --thumb-bg: #ededed;
+  --thumb-bg: #f2f2f2;
 
   --text: #e2e2e2;
   --text-muted: #9e9e9e;
@@ -795,13 +795,9 @@ code {
   object-fit: cover;
 }
 
-.pub-thumb.pub-thumb-icon {
-  background: var(--bg-subtle);
-}
-
 .pub-thumb.pub-thumb-icon img {
   height: 116px;
-  padding: 18px;
+  padding: 8px;
 }
 
 .pub-body {
