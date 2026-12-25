@@ -601,7 +601,6 @@
               data-lightbox-caption="VS Code extension bringing SLURM job monitoring, GPU stats, and partition views into the editor."
               data-lightbox-href="https://github.com/dhimitriosduka1/sCode"
               data-lightbox-label="Open GitHub"
-              data-lightbox-photo="true"
               aria-label="Enlarge sCode logo">
               <img src="images/scode/main_small.webp" alt="sCode logo" width="768" height="768" loading="lazy" />
               <span class="pub-thumb-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
@@ -638,7 +637,7 @@
         <li class="pub-item">
           <div class="pub-thumb">
             <button type="button" class="pub-thumb-btn"
-              data-lightbox-src="images/mlmft/tsne_24.png"
+              data-lightbox-src="images/mlmft/tsne_24_small.webp"
               data-lightbox-title="Multilingual Language Model Fine-Tuning"
               data-lightbox-caption="t-SNE of layer-24 token representations showing Quechua tokens among other languages."
               data-lightbox-href="https://github.com/dhimitriosduka1/nnti"
@@ -1042,10 +1041,18 @@
     const lightboxLinkLabel = document.getElementById('lightbox-link-label');
     const lightboxClose = document.getElementById('lightbox-close');
 
+    let lightboxReqId = 0;
+
     document.querySelectorAll('.pub-thumb-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        lightboxImg.src = btn.dataset.lightboxSrc;
-        lightboxImg.alt = btn.querySelector('img')?.alt || '';
+        const reqId = ++lightboxReqId;
+        const thumbImg = btn.querySelector('img');
+        const thumbSrc = thumbImg ? thumbImg.getAttribute('src') : '';
+        const fullSrc = btn.dataset.lightboxSrc || thumbSrc;
+
+        // Show the already-cached thumbnail immediately so the previous dialog's image never flashes.
+        lightboxImg.src = thumbSrc || fullSrc;
+        lightboxImg.alt = thumbImg ? thumbImg.alt : '';
         lightboxTitle.textContent = btn.dataset.lightboxTitle || '';
         lightboxCaption.textContent = btn.dataset.lightboxCaption || '';
         lightboxStage.classList.toggle('is-photo', btn.dataset.lightboxPhoto === 'true');
@@ -1057,7 +1064,21 @@
           lightboxLink.hidden = true;
         }
         lightbox.showModal();
+
+        if (fullSrc && fullSrc !== thumbSrc) {
+          const hiRes = new Image();
+          hiRes.src = fullSrc;
+          const swap = () => {
+            if (reqId === lightboxReqId && lightbox.open) lightboxImg.src = fullSrc;
+          };
+          if (hiRes.decode) hiRes.decode().then(swap, () => {});
+          else hiRes.onload = swap;
+        }
       });
+    });
+    lightbox.addEventListener('close', () => {
+      lightboxReqId++;
+      lightboxImg.removeAttribute('src');
     });
     lightboxClose.addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', (e) => {
